@@ -47,6 +47,10 @@
       line-height: 1.5;
     }
 
+    body.modal-open {
+      overflow: hidden;
+    }
+
     .container {
       width: 100%;
       max-width: 720px;
@@ -164,50 +168,175 @@
       word-break: break-all;
     }
 
-    /* Regras em acordeão */
-    details.rules-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 22px;
-    }
-
-    details.rules-box summary {
-      cursor: pointer;
-      list-style: none;
+    /* Barra de Regras que abre o Modal */
+    .rules-trigger {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-weight: 600;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-soft);
       font-size: 0.92rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .rules-trigger:hover {
+      background: rgba(217, 180, 101, 0.08);
+      border-color: rgba(217, 180, 101, 0.35);
+    }
+
+    /* Modal (Popup) de Regras */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 6, 12, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      background: #141728;
+      border: 1px solid rgba(217, 180, 101, 0.42);
+      border-radius: 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(135deg, rgba(217, 180, 101, 0.12), rgba(124, 108, 255, 0.10));
+    }
+
+    .modal-header h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.03em;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      font-size: 1.25rem;
+      line-height: 1;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: grid;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: #e4e2ef;
+    }
+
+    .modal-highlight {
+      background: rgba(217, 180, 101, 0.10);
+      border: 1px solid rgba(217, 180, 101, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .modal-highlight strong {
+      color: var(--gold-soft);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .modal-section {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .modal-section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       color: var(--gold-soft);
     }
 
-    details.rules-box summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.rules-box summary::after {
-      content: "+";
-      font-size: 1.2rem;
-      line-height: 1;
-      color: var(--gold);
-      transition: transform 0.2s ease;
-    }
-
-    details.rules-box[open] summary::after {
-      content: "−";
-    }
-
-    .rules-content {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.87rem;
-      color: var(--muted);
-      display: grid;
+    .modal-pix-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      margin-top: 4px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(10, 12, 22, 0.75);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-warning {
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.32);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fecaca;
+      font-size: 0.87rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(10, 12, 22, 0.65);
+    }
+
+    .modal-footer .btn-primary {
+      margin-top: 0;
     }
 
     /* Banner de retorno */
@@ -480,10 +609,78 @@
       .returning-banner .btn-ghost {
         width: 100%;
       }
+
+      .modal-box {
+        max-height: 92vh;
+        border-radius: 18px;
+      }
+
+      .modal-header,
+      .modal-body,
+      .modal-footer {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
     }
   </style>
 </head>
 <body>
+  <!-- Popup (Modal) de Regras e Informações Iniciais -->
+  <div class="modal-overlay" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="rulesModalTitle">Regras e Informações da Live</h2>
+        <button type="button" class="modal-close" id="closeRulesBtn" aria-label="Fechar popup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-highlight">
+          <strong>ME AJUDE A CONQUISTAR A MINHA META DE 500 INSCRITOS!</strong>
+          GRATIDÃO! QUE DEUS ABENÇOE SEU ANO DE 2027 COM MUITA SAÚDE, PAZ, ALEGRIAS E PROSPERIDADE!
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">1 Pergunta nas Lives Promocionais = R$ 10,00</div>
+          <p><strong>ATENÇÃO!</strong> Nas lives, respondo apenas perguntas diretas, objetivas, com até 3 cartas!</p>
+          <p>Não responderei sobre <strong>saúde, gravidez, traição, magias ou assuntos sensíveis</strong> (podemos ver estas energias no privado, em perguntas/leituras mais detalhadas). Não respondo bobagens e futilidades, reflita bem sobre o que irá perguntar!</p>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Chave Pix e Fila</div>
+          <div class="modal-pix-row">
+            <span class="pix-key">c7595b72-f511-419b-8ff6-e873ce1703fc</span>
+            <button type="button" class="btn-pix" id="copyPixModalBtn" style="padding: 7px 12px; font-size: 0.8rem;">Copiar Pix</button>
+          </div>
+          <p><strong>VALOR PROMOCIONAL, SOMENTE DURANTE A LIVE! NÃO INSISTA!</strong></p>
+          <p><strong>SE VOCÊ FOR CHAMADO(A) E NÃO ESTIVER NA LIVE, PERDE A VEZ!</strong></p>
+          <p>Sempre tentarei responder o mais rápido possível, na ordem em que for recebendo as perguntas, mas se você tiver urgência, adquira a <strong>taxa de urgência</strong> e você passará na frente (fura fila).</p>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Preenchimento e Privacidade</div>
+          <p><strong>PREENCHA TODAS AS INFORMAÇÕES NO FORMULÁRIO PARA GARANTIR SUA RESPOSTA!</strong></p>
+          <p>Não lerei os dados informados na live, somente seu nome de perfil <strong>@</strong> ou seu primeiro nome.</p>
+        </div>
+
+        <div class="modal-warning">
+          <p><strong>SORTEIOS E REGRAS DO CHAT:</strong></p>
+          <p>Seguidores e fãs ativos no chat e que enviam presentes e ajudam a bater as metas participam de sorteios durante as lives.</p>
+          <p><strong>NUNCA COPIE E COLE MENSAGENS OU SERÁ SILENCIADO/BANIDO!</strong></p>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Atendimento Privado e Personalizado</div>
+          <p>Por foto, texto, áudio ou vídeo, sem fila ou sorteio, direto no seu e-mail ou WhatsApp: visite minha loja (aceito cartão) ou me chame no WhatsApp. Tenho diferentes oráculos e leituras para atender você, com diferentes valores — confira!</p>
+          <a class="btn-link btn-store" href="https://loja.infinitepay.io/katiakweb" target="_blank" rel="noopener noreferrer" style="margin-top: 6px;">
+            Visitar minha Loja (Aceito Cartão)
+          </a>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" id="acceptRulesBtn">Li e entendi as regras — Ir para o formulário</button>
+      </div>
+    </div>
+  </div>
+
   <main class="container">
     <section class="card">
       <header class="hero">
@@ -494,7 +691,7 @@
         </p>
         <div class="price-pills">
           <span class="pill">1 pergunta Pix: <strong>R$ 10,00</strong></span>
-          <span class="pill">Urgência (fura fila): <strong>+ R$ 15,00</strong></span>
+          <span class="pill">Urgência (fura fila): <strong>+ R$ 5,00</strong></span>
         </div>
       </header>
 
@@ -506,15 +703,10 @@
         <button type="button" class="btn-pix" id="copyPixBtn">Copiar Pix</button>
       </div>
 
-      <details class="rules-box">
-        <summary>Ler regras e restrições da live</summary>
-        <div class="rules-content">
-          <p>• Nas lives, não respondo sobre saúde, gravidez, traição, magias ou assuntos sensíveis (esses temas ficam para atendimento privado).</p>
-          <p>• Se você for chamado(a) e não estiver na live, perde a vez.</p>
-          <p>• Na leitura ao vivo, informo apenas seu <strong>@perfil</strong> ou primeiro nome.</p>
-          <p>• Não copie e cole mensagens no chat.</p>
-        </div>
-      </details>
+      <button type="button" class="rules-trigger" id="openRulesBtn">
+        <span>📜 Ler regras e informações importantes da live</span>
+        <span aria-hidden="true">Abrir</span>
+      </button>
 
       <div class="returning-banner" id="returningBanner">
         <div id="returningText"></div>
@@ -617,10 +809,52 @@
       returningText: document.getElementById("returningText"),
       editProfileBtn: document.getElementById("editProfileBtn"),
       copyPixBtn: document.getElementById("copyPixBtn"),
+      copyPixModalBtn: document.getElementById("copyPixModalBtn"),
+      rulesModal: document.getElementById("rulesModal"),
+      openRulesBtn: document.getElementById("openRulesBtn"),
+      closeRulesBtn: document.getElementById("closeRulesBtn"),
+      acceptRulesBtn: document.getElementById("acceptRulesBtn"),
       form: document.getElementById("tarotForm"),
       submitBtn: document.getElementById("submitBtn"),
       statusBox: document.getElementById("statusBox")
     };
+
+    function openRulesModal() {
+      els.rulesModal.classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeRulesModal() {
+      els.rulesModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    els.openRulesBtn.addEventListener("click", openRulesModal);
+    els.closeRulesBtn.addEventListener("click", closeRulesModal);
+    els.acceptRulesBtn.addEventListener("click", closeRulesModal);
+    els.rulesModal.addEventListener("click", (e) => {
+      if (e.target === els.rulesModal) closeRulesModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && els.rulesModal.classList.contains("open")) {
+        closeRulesModal();
+      }
+    });
+
+    async function copyPixKey(btn) {
+      const key = document.getElementById("pixKey").textContent.trim();
+      const original = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(key);
+        btn.textContent = "Pix copiado!";
+      } catch (_) {
+        btn.textContent = "Copie manualmente";
+      }
+      setTimeout(() => (btn.textContent = original), 1800);
+    }
+
+    els.copyPixBtn.addEventListener("click", () => copyPixKey(els.copyPixBtn));
+    els.copyPixModalBtn.addEventListener("click", () => copyPixKey(els.copyPixModalBtn));
 
     function normalizeHandle(val) {
       const v = (val || "").trim();
@@ -655,18 +889,6 @@
     els.opcao.addEventListener("change", () => {
       const isPix = els.opcao.value.startsWith("PAGA (PIX");
       els.comprovanteField.classList.toggle("hidden", !isPix);
-    });
-
-    els.copyPixBtn.addEventListener("click", async () => {
-      const key = document.getElementById("pixKey").textContent.trim();
-      try {
-        await navigator.clipboard.writeText(key);
-        els.copyPixBtn.textContent = "Pix copiado!";
-        setTimeout(() => (els.copyPixBtn.textContent = "Copiar Pix"), 1800);
-      } catch (_) {
-        els.copyPixBtn.textContent = "Copie manualmente";
-        setTimeout(() => (els.copyPixBtn.textContent = "Copiar Pix"), 1800);
-      }
     });
 
     function fileToBase64(file) {
@@ -750,6 +972,7 @@
     });
 
     loadProfile();
+    openRulesModal();
   </script>
 </body>
 </html>
