@@ -139,9 +139,9 @@
         <label for="opcao">Opção de Pergunta: *</label>
         <select id="opcao" name="opcao" required>
           <option value="">Escolher</option>
-          <option value="PAGA (PIX - SEM LIMITE DE PERGUNTAS)">1. PAGA (PIX - SEM LIMITE DE PERGUNTAS)</option>
-          <option value="PRESENTE DA META TIKTOK (1 PRESENTE NO VALOR DE 399 MOEDAS, POR PERGUNTA)">2. PRESENTE DA META TIKTOK (1 PRESENTE NO VALOR DE 399 MOEDAS, POR PERGUNTA)</option>
-          <option value="GRATUITA (LIMITADO A 1 PERGUNTA POR PESSOA, POR LIVE)">3. GRATUITA (LIMITADO A 1 PERGUNTA POR PESSOA, POR LIVE)</option>
+          <option value="PAGA (PIX - SEM LIMITE DE PERGUNTAS)">1. PAGA (PIX - R$ 10 POR PERGUNTA PARA SEGUIDORES, SOMENTE NA LIVE)</option>
+          <option value="PRESENTE DA META TIKTOK (1 PRESENTE NO VALOR DE 399 MOEDAS, POR PERGUNTA)">2. PRESENTE DO TIKTOK (1 PRESENTE NO VALOR DE 399 MOEDAS, POR PERGUNTA)</option>
+          <option value="GRATUITA (LIMITADO A 1 PERGUNTA POR PESSOA, POR LIVE)">3. GRATUITA (SORTEIO - LIMITADO A 1 PERGUNTA POR PESSOA, POR LIVE)</option>
         </select>
       </div>
 
@@ -173,7 +173,7 @@
 
     <div class="footer-actions">
       <a class="btn-store" href="https://loja.infinitepay.io/katiakweb" target="_blank" rel="noopener noreferrer">
-        Atendimento Privado / Lojinha InfinitePay
+        Atendimento Privado e Personalizado
       </a>
     </div>
   </div>
@@ -317,7 +317,7 @@
         els.aceite.checked = false;
 
         loadProfile();
-        showStatus("ok", "Pergunta enviada com sucesso! Seus dados fixos ficaram salvos para a próxima live.");
+        showStatus("ok", "Pergunta enviada com sucesso!");
       } catch (err) {
         showStatus("err", "Falha ao enviar. Tente novamente em instantes.");
       } finally {
