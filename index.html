@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pergunte ao Tarot — Lives Promocionais</title>
+  <style>
+    :root {
+      --bg: #0f111a;
+      --card: #181c2a;
+      --text: #f3f4f8;
+      --muted: #b4bacb;
+      --accent: #c9a24d;
+      --accent-2: #5b6cff;
+      --border: rgba(255,255,255,0.12);
+      --ok: #2ecc71;
+      --err: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1d2236, var(--bg) 60%);
+      color: var(--text);
+      padding: 16px;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 0.92rem; margin: 0 0 16px; }
+    details {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+    .rules { margin-top: 10px; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
+    .pix-box {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: rgba(201,162,77,0.12);
+      border: 1px solid rgba(201,162,77,0.35);
+      padding: 10px 12px; border-radius: 10px; margin: 12px 0 18px;
+    }
+    .pix-code { font-family: monospace; font-size: 0.86rem; word-break: break-all; flex: 1; }
+    button, .btn-link {
+      border: 0; border-radius: 10px; padding: 10px 14px;
+      font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-pix { background: var(--accent); color: #111; }
+    .btn-store { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
+    .btn-primary { width: 100%; background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; padding: 13px; font-size: 1rem; margin-top: 12px; }
+    .returning-banner {
+      display: none;
+      justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(46,204,113,0.12);
+      border: 1px solid rgba(46,204,113,0.35);
+      padding: 12px 14px; border-radius: 12px; margin-bottom: 16px;
+    }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    .hint { font-size: 0.78rem; color: var(--muted); font-weight: 400; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #101420; color: var(--text);
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    .check-row { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; }
+    .check-row input { width: auto; margin-top: 3px; }
+    .hidden { display: none; }
+    .status { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 0.92rem; display: none; }
+    .status.ok { display: block; background: rgba(46,204,113,0.15); border: 1px solid var(--ok); }
+    .status.err { display: block; background: rgba(255,107,107,0.15); border: 1px solid var(--err); }
+    .footer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Pergunte ao Tarot — Lives Promocionais</h1>
+    <p class="sub">1 pergunta direta (até 3 cartas) • R$ 10,00 no Pix (+ R$ 15,00 urgência) ou opções da live.</p>
+
+    <div class="pix-box">
+      <div class="pix-code"><strong>PIX:</strong> <span id="pixKey">c7595b72-f511-419b-8ff6-e873ce1703fc</span></div>
+      <button type="button" class="btn-pix" id="copyPixBtn">Copiar Pix</button>
+    </div>
+
+    <details>
+      <summary>Ler regras e restrições da live</summary>
+      <div class="rules">
+        <p>Não respondo sobre saúde, gravidez, traição, magias ou assuntos sensíveis nas lives (esses temas vão para atendimento privado). Se for chamado(a) e não estiver na live, perde a vez. Não copie e cole mensagens no chat.</p>
+        <p><strong>Na live:</strong> leio apenas seu <code>@perfil</code> ou primeiro nome.</p>
+      </div>
+    </details>
+
+    <div class="returning-banner" id="returningBanner">
+      <div id="returningText">Bem-vindo(a) de volta! Seus dados fixos estão salvos.</div>
+      <button type="button" class="btn-store" id="editProfileBtn">Editar dados</button>
+    </div>
+
+    <form id="tarotForm">
+      <div id="profileFields">
+        <div class="field">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email" required placeholder="seu@email.com" />
+        </div>
+
+        <div class="field">
+          <label for="nome">Nome Completo *</label>
+          <input type="text" id="nome" name="nome" required placeholder="Seu nome completo" />
+        </div>
+
+        <div class="field">
+          <label for="tiktok">@ do Perfil no TikTok *</label>
+          <input type="text" id="tiktok" name="tiktok" required placeholder="@seuusuario" />
+        </div>
+
+        <div class="field">
+          <label for="whatsapp">WhatsApp (com DDD) *</label>
+          <input type="tel" id="whatsapp" name="whatsapp" required placeholder="(48) 99999-9999" />
+        </div>
+
+        <div class="field">
+          <label for="nascimento">Sua Data de Nascimento *</label>
+          <input type="date" id="nascimento" name="nascimento" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="opcao">Opção de Pergunta: *</label>
+        <select id="opcao" name="opcao" required>
+          <option value="">Escolher</option>
+          <option value="PAGA (PIX - SEM LIMITE DE PERGUNTAS)">1. PAGA (PIX - SEM LIMITE DE PERGUNTAS)</option>
+          <option value="PRESENTE DA META TIKTOK (1 PRESENTE NO VALOR DE 399 MOEDAS, POR PERGUNTA)">2. PRESENTE DA META TIKTOK (1 PRESENTE NO VALOR DE 399 MOEDAS, POR PERGUNTA)</option>
+          <option value="GRATUITA (LIMITADO A 1 PERGUNTA POR PESSOA, POR LIVE)">3. GRATUITA (LIMITADO A 1 PERGUNTA POR PESSOA, POR LIVE)</option>
+        </select>
+      </div>
+
+      <div class="field hidden" id="comprovanteField">
+        <label for="comprovante">Comprovante do Pix (PDF ou imagem, até 10 MB)</label>
+        <input type="file" id="comprovante" accept="image/*,application/pdf" />
+      </div>
+
+      <div class="field">
+        <label for="pergunta">Sua pergunta (clara, objetiva e direta) *</label>
+        <textarea id="pergunta" name="pergunta" required placeholder="Ex.: Ele quer compromisso sério? Ou escolha um tema: amor, trabalho, finanças."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="contexto">Contexto <span class="hint">(opcional — ex.: brigamos, nome/nascimento da outra pessoa, parentesco)</span></label>
+        <textarea id="contexto" name="contexto" placeholder="Opcional, mas ajuda na leitura."></textarea>
+      </div>
+
+      <div class="field">
+        <label class="check-row">
+          <input type="checkbox" id="aceite" required />
+          <span>Ao enviar sua pergunta, você confirma que leu as informações e está de acordo com as regras. *</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-primary" id="submitBtn">Enviar para a Live</button>
+      <div class="status" id="statusBox"></div>
+    </form>
+
+    <div class="footer-actions">
+      <a class="btn-store" href="https://loja.infinitepay.io/katiakweb" target="_blank" rel="noopener noreferrer">
+        Atendimento Privado / Lojinha InfinitePay
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "COLE_AQUI_A_URL_DO_SEU_WEB_APP";
+    const STORAGE_KEY = "tarot_live_profile_v1";
+
+    const els = {
+      email: document.getElementById("email"),
+      nome: document.getElementById("nome"),
+      tiktok: document.getElementById("tiktok"),
+      whatsapp: document.getElementById("whatsapp"),
+      nascimento: document.getElementById("nascimento"),
+      opcao: document.getElementById("opcao"),
+      comprovanteField: document.getElementById("comprovanteField"),
+      comprovante: document.getElementById("comprovante"),
+      pergunta: document.getElementById("pergunta"),
+      contexto: document.getElementById("contexto"),
+      aceite: document.getElementById("aceite"),
+      profileFields: document.getElementById("profileFields"),
+      returningBanner: document.getElementById("returningBanner"),
+      returningText: document.getElementById("returningText"),
+      editProfileBtn: document.getElementById("editProfileBtn"),
+      copyPixBtn: document.getElementById("copyPixBtn"),
+      form: document.getElementById("tarotForm"),
+      submitBtn: document.getElementById("submitBtn"),
+      statusBox: document.getElementById("statusBox")
+    };
+
+    function normalizeHandle(val) {
+      const v = (val || "").trim();
+      if (!v) return "";
+      return v.startsWith("@") ? v : "@" + v;
+    }
+
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (!p.tiktok && !p.email) return;
+
+        els.email.value = p.email || "";
+        els.nome.value = p.nome || "";
+        els.tiktok.value = p.tiktok || "";
+        els.whatsapp.value = p.whatsapp || "";
+        els.nascimento.value = p.nascimento || "";
+
+        els.profileFields.classList.add("hidden");
+        els.returningBanner.style.display = "flex";
+        els.returningText.textContent = `Olá, ${p.tiktok || p.nome}! Seus dados fixos estão salvos.`;
+      } catch (_) {}
+    }
+
+    els.editProfileBtn.addEventListener("click", () => {
+      els.profileFields.classList.remove("hidden");
+      els.returningBanner.style.display = "none";
+    });
+
+    els.opcao.addEventListener("change", () => {
+      const isPix = els.opcao.value.startsWith("PAGA (PIX");
+      els.comprovanteField.classList.toggle("hidden", !isPix);
+    });
+
+    els.copyPixBtn.addEventListener("click", async () => {
+      const key = document.getElementById("pixKey").textContent.trim();
+      await navigator.clipboard.writeText(key);
+      els.copyPixBtn.textContent = "Copiado!";
+      setTimeout(() => (els.copyPixBtn.textContent = "Copiar Pix"), 1800);
+    });
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function showStatus(type, msg) {
+      els.statusBox.className = `status ${type}`;
+      els.statusBox.textContent = msg;
+    }
+
+    els.form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!APPS_SCRIPT_URL.startsWith("https://")) {
+        showStatus("err", "Configure primeiro a URL do Google Apps Script em APPS_SCRIPT_URL.");
+        return;
+      }
+
+      const file = els.comprovante.files[0];
+      let arquivoPayload = null;
+
+      if (file) {
+        if (file.size > 10 * 1024 * 1024) {
+          showStatus("err", "O comprovante deve ter no máximo 10 MB.");
+          return;
+        }
+        arquivoPayload = {
+          name: file.name,
+          mimeType: file.type || "application/octet-stream",
+          base64: await fileToBase64(file)
+        };
+      }
+
+      const profile = {
+        email: els.email.value.trim(),
+        nome: els.nome.value.trim(),
+        tiktok: normalizeHandle(els.tiktok.value),
+        whatsapp: els.whatsapp.value.trim(),
+        nascimento: els.nascimento.value
+      };
+
+      const payload = {
+        ...profile,
+        opcao: els.opcao.value,
+        pergunta: els.pergunta.value.trim(),
+        contexto: els.contexto.value.trim(),
+        aceite: els.aceite.checked ? "SIM" : "NAO",
+        arquivo: arquivoPayload
+      };
+
+      els.submitBtn.disabled = true;
+      els.submitBtn.textContent = "Enviando...";
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+        els.pergunta.value = "";
+        els.contexto.value = "";
+        els.comprovante.value = "";
+        els.aceite.checked = false;
+
+        loadProfile();
+        showStatus("ok", "Pergunta enviada com sucesso! Seus dados fixos ficaram salvos para a próxima live.");
+      } catch (err) {
+        showStatus("err", "Falha ao enviar. Tente novamente em instantes.");
+      } finally {
+        els.submitBtn.disabled = false;
+        els.submitBtn.textContent = "Enviar para a Live";
+      }
+    });
+
+    loadProfile();
+  </script>
+</body>
+</html>
