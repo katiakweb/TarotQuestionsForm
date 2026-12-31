@@ -4,179 +4,597 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pergunte ao Tarot — Lives Promocionais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f111a;
-      --card: #181c2a;
-      --text: #f3f4f8;
-      --muted: #b4bacb;
-      --accent: #c9a24d;
-      --accent-2: #5b6cff;
-      --border: rgba(255,255,255,0.12);
-      --ok: #2ecc71;
-      --err: #ff6b6b;
+      --bg-deep: #090b14;
+      --bg-glow: #1a1530;
+      --card-bg: rgba(19, 21, 37, 0.88);
+      --input-bg: rgba(10, 12, 22, 0.85);
+      --text: #f5f3ee;
+      --muted: #b6b4c8;
+      --gold: #d9b465;
+      --gold-soft: #f0d797;
+      --indigo: #7c6cff;
+      --border: rgba(217, 180, 101, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --ok: #34d399;
+      --err: #f87171;
+      --radius: 18px;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1d2236, var(--bg) 60%);
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       color: var(--text);
-      padding: 16px;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124, 108, 255, 0.28), transparent),
+        radial-gradient(ellipse 60% 45% at 85% 90%, rgba(217, 180, 101, 0.14), transparent),
+        linear-gradient(180deg, var(--bg-glow) 0%, var(--bg-deep) 55%, #06070d 100%);
+      padding: 20px 14px 48px;
+      line-height: 1.5;
     }
-    .wrap {
-      max-width: 680px;
+
+    .container {
+      width: 100%;
+      max-width: 720px;
       margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
     }
-    h1 { margin: 0 0 6px; font-size: 1.45rem; color: var(--accent); }
-    .sub { color: var(--muted); font-size: 0.92rem; margin: 0 0 16px; }
-    details {
-      background: rgba(255,255,255,0.03);
+
+    .card {
+      background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Cabeçalho místico */
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(217, 180, 101, 0.12);
+      border: 1px solid rgba(217, 180, 101, 0.35);
+      color: var(--gold-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.55rem, 4.5vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: linear-gradient(135deg, #fff6dc 0%, var(--gold) 60%, #c8983c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .price-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+    }
+
+    .pill strong {
+      color: var(--gold-soft);
+    }
+
+    /* Bloco Pix */
+    .pix-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(217, 180, 101, 0.12), rgba(124, 108, 255, 0.08));
+      border: 1px solid rgba(217, 180, 101, 0.38);
+      border-radius: 16px;
+      padding: 14px 16px;
       margin-bottom: 16px;
     }
-    summary { cursor: pointer; font-weight: 600; color: var(--accent); }
-    .rules { margin-top: 10px; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
-    .pix-box {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-      background: rgba(201,162,77,0.12);
-      border: 1px solid rgba(201,162,77,0.35);
-      padding: 10px 12px; border-radius: 10px; margin: 12px 0 18px;
+
+    .pix-info {
+      flex: 1 1 240px;
+      min-width: 0;
     }
-    .pix-code { font-family: monospace; font-size: 0.86rem; word-break: break-all; flex: 1; }
-    button, .btn-link {
-      border: 0; border-radius: 10px; padding: 10px 14px;
-      font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex;
-      align-items: center; justify-content: center; gap: 6px;
+
+    .pix-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-soft);
+      font-weight: 600;
+      margin-bottom: 2px;
     }
-    .btn-pix { background: var(--accent); color: #111; }
-    .btn-store { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
-    .btn-primary { width: 100%; background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; padding: 13px; font-size: 1rem; margin-top: 12px; }
+
+    .pix-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      color: #ffffff;
+      word-break: break-all;
+    }
+
+    /* Regras em acordeão */
+    details.rules-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+    }
+
+    details.rules-box summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--gold-soft);
+    }
+
+    details.rules-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.rules-box summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      line-height: 1;
+      color: var(--gold);
+      transition: transform 0.2s ease;
+    }
+
+    details.rules-box[open] summary::after {
+      content: "−";
+    }
+
+    .rules-content {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.87rem;
+      color: var(--muted);
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Banner de retorno */
     .returning-banner {
       display: none;
-      justify-content: space-between; align-items: center; gap: 10px;
-      background: rgba(46,204,113,0.12);
-      border: 1px solid rgba(46,204,113,0.35);
-      padding: 12px 14px; border-radius: 12px; margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
     }
-    .field { margin-bottom: 14px; }
-    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
-    .hint { font-size: 0.78rem; color: var(--muted); font-weight: 400; }
-    input, select, textarea {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: #101420; color: var(--text);
+
+    .returning-banner strong {
+      color: #a7f3d0;
+    }
+
+    /* Seções e grid responsivo */
+    .section-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.04em;
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .grid-2 .field {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #e8e5f2;
+      margin-bottom: 6px;
+    }
+
+    label .req {
+      color: var(--gold);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
       font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    textarea { min-height: 88px; resize: vertical; }
-    .check-row { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; }
-    .check-row input { width: auto; margin-top: 3px; }
-    .hidden { display: none; }
-    .status { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 0.92rem; display: none; }
-    .status.ok { display: block; background: rgba(46,204,113,0.15); border: 1px solid var(--ok); }
-    .status.err { display: block; background: rgba(255,107,107,0.15); border: 1px solid var(--err); }
-    .footer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #7c7a94;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(217, 180, 101, 0.16);
+    }
+
+    textarea {
+      min-height: 98px;
+      resize: vertical;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px dashed rgba(217, 180, 101, 0.45);
+      background: rgba(217, 180, 101, 0.05);
+      color: var(--muted);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .check-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .check-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold);
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Botões */
+    button,
+    .btn-link {
+      font-family: inherit;
+      font-weight: 600;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active,
+    .btn-link:active {
+      transform: scale(0.98);
+    }
+
+    .btn-pix {
+      padding: 10px 16px;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #15120a;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .btn-ghost {
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      font-size: 0.84rem;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 20px;
+      margin-top: 18px;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      color: #fff;
+      background: linear-gradient(135deg, #6d5dfc 0%, #9b7bff 45%, #d4a64a 100%);
+      box-shadow: 0 10px 26px rgba(109, 93, 252, 0.32);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 14px 32px rgba(217, 180, 101, 0.28);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-store {
+      width: 100%;
+      padding: 13px 18px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--gold-soft);
+      background: rgba(217, 180, 101, 0.08);
+      border: 1px solid rgba(217, 180, 101, 0.32);
+    }
+
+    .btn-store:hover {
+      background: rgba(217, 180, 101, 0.14);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .status {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .status.ok {
+      display: block;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+    }
+
+    .status.err {
+      display: block;
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fee2e2;
+    }
+
+    .foot-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: #8f8da6;
+    }
+
+    /* Responsividade mobile */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 10px 36px;
+      }
+
+      .card {
+        padding: 20px 16px;
+        border-radius: 20px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .btn-pix {
+        width: 100%;
+      }
+
+      .returning-banner .btn-ghost {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Pergunte ao Tarot — Lives Promocionais</h1>
-    <p class="sub">1 pergunta direta (até 3 cartas) • R$ 10,00 no Pix (+ R$ 15,00 urgência) ou opções da live.</p>
+  <main class="container">
+    <section class="card">
+      <header class="hero">
+        <div class="badge">✨ Lives Promocionais</div>
+        <h1>Pergunte ao Tarot</h1>
+        <p class="hero-sub">
+          Pergunta direta e objetiva com até 3 cartas. Envie aqui para entrar na fila da live.
+        </p>
+        <div class="price-pills">
+          <span class="pill">1 pergunta Pix: <strong>R$ 10,00</strong></span>
+          <span class="pill">Urgência (fura fila): <strong>+ R$ 15,00</strong></span>
+        </div>
+      </header>
 
-    <div class="pix-box">
-      <div class="pix-code"><strong>PIX:</strong> <span id="pixKey">c7595b72-f511-419b-8ff6-e873ce1703fc</span></div>
-      <button type="button" class="btn-pix" id="copyPixBtn">Copiar Pix</button>
-    </div>
-
-    <details>
-      <summary>Ler regras e restrições da live</summary>
-      <div class="rules">
-        <p>Não respondo sobre saúde, gravidez, traição, magias ou assuntos sensíveis nas lives (esses temas vão para atendimento privado). Se for chamado(a) e não estiver na live, perde a vez. Não copie e cole mensagens no chat.</p>
-        <p><strong>Na live:</strong> leio apenas seu <code>@perfil</code> ou primeiro nome.</p>
+      <div class="pix-card">
+        <div class="pix-info">
+          <div class="pix-label">Chave Pix (aleatória)</div>
+          <div class="pix-key" id="pixKey">c7595b72-f511-419b-8ff6-e873ce1703fc</div>
+        </div>
+        <button type="button" class="btn-pix" id="copyPixBtn">Copiar Pix</button>
       </div>
-    </details>
 
-    <div class="returning-banner" id="returningBanner">
-      <div id="returningText">Bem-vindo(a) de volta! Seus dados fixos estão salvos.</div>
-      <button type="button" class="btn-store" id="editProfileBtn">Editar dados</button>
-    </div>
+      <details class="rules-box">
+        <summary>Ler regras e restrições da live</summary>
+        <div class="rules-content">
+          <p>• Nas lives, não respondo sobre saúde, gravidez, traição, magias ou assuntos sensíveis (esses temas ficam para atendimento privado).</p>
+          <p>• Se você for chamado(a) e não estiver na live, perde a vez.</p>
+          <p>• Na leitura ao vivo, informo apenas seu <strong>@perfil</strong> ou primeiro nome.</p>
+          <p>• Não copie e cole mensagens no chat.</p>
+        </div>
+      </details>
 
-    <form id="tarotForm">
-      <div id="profileFields">
+      <div class="returning-banner" id="returningBanner">
+        <div id="returningText"></div>
+        <button type="button" class="btn-ghost" id="editProfileBtn">Editar dados</button>
+      </div>
+
+      <form id="tarotForm">
+        <div id="profileSection">
+          <h2 class="section-title">Seus dados</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label for="nome">Nome completo <span class="req">*</span></label>
+              <input type="text" id="nome" name="nome" required placeholder="Seu nome completo" />
+            </div>
+
+            <div class="field">
+              <label for="tiktok">@ do Perfil no TikTok <span class="req">*</span></label>
+              <input type="text" id="tiktok" name="tiktok" required placeholder="@seuusuario" />
+            </div>
+
+            <div class="field">
+              <label for="email">E-mail <span class="req">*</span></label>
+              <input type="email" id="email" name="email" required placeholder="seu@email.com" />
+            </div>
+
+            <div class="field">
+              <label for="whatsapp">WhatsApp (com DDD) <span class="req">*</span></label>
+              <input type="tel" id="whatsapp" name="whatsapp" required placeholder="(48) 99999-9999" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 14px;">
+            <label for="nascimento">Sua data de nascimento <span class="req">*</span></label>
+            <input type="date" id="nascimento" name="nascimento" required />
+          </div>
+        </div>
+
+        <h2 class="section-title">Sua pergunta</h2>
+
         <div class="field">
-          <label for="email">E-mail *</label>
-          <input type="email" id="email" name="email" required placeholder="seu@email.com" />
+          <label for="opcao">Opção de pergunta <span class="req">*</span></label>
+          <select id="opcao" name="opcao" required>
+            <option value="">Escolher</option>
+            <option value="PAGA (PIX - SEM LIMITE DE PERGUNTAS)">1. PAGA (PIX - SEM LIMITE DE PERGUNTAS)</option>
+            <option value="PRESENTE DA META TIKTOK (1 PRESENTE NO VALOR DE 399 MOEDAS, POR PERGUNTA)">2. PRESENTE DA META TIKTOK (1 PRESENTE NO VALOR DE 399 MOEDAS, POR PERGUNTA)</option>
+            <option value="GRATUITA (LIMITADO A 1 PERGUNTA POR PESSOA, POR LIVE)">3. GRATUITA (LIMITADO A 1 PERGUNTA POR PESSOA, POR LIVE)</option>
+          </select>
+        </div>
+
+        <div class="field hidden" id="comprovanteField">
+          <label for="comprovante">Comprovante do Pix <span class="hint">(PDF ou imagem, até 10 MB)</span></label>
+          <input type="file" id="comprovante" accept="image/*,application/pdf" />
         </div>
 
         <div class="field">
-          <label for="nome">Nome Completo *</label>
-          <input type="text" id="nome" name="nome" required placeholder="Seu nome completo" />
+          <label for="pergunta">Sua pergunta (clara, objetiva e direta) <span class="req">*</span></label>
+          <textarea id="pergunta" name="pergunta" required placeholder="Ex.: Ele quer compromisso sério? Ou escolha um tema: amor, trabalho, finanças."></textarea>
         </div>
 
         <div class="field">
-          <label for="tiktok">@ do Perfil no TikTok *</label>
-          <input type="text" id="tiktok" name="tiktok" required placeholder="@seuusuario" />
+          <label for="contexto">Contexto <span class="hint">(opcional — ex.: brigamos, nome/nascimento da outra pessoa, parentesco)</span></label>
+          <textarea id="contexto" name="contexto" placeholder="Opcional, mas ajuda na leitura."></textarea>
         </div>
 
-        <div class="field">
-          <label for="whatsapp">WhatsApp (com DDD) *</label>
-          <input type="tel" id="whatsapp" name="whatsapp" required placeholder="(48) 99999-9999" />
-        </div>
-
-        <div class="field">
-          <label for="nascimento">Sua Data de Nascimento *</label>
-          <input type="date" id="nascimento" name="nascimento" required />
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="opcao">Opção de Pergunta: *</label>
-        <select id="opcao" name="opcao" required>
-          <option value="">Escolher</option>
-          <option value="PAGA (PIX - SEM LIMITE DE PERGUNTAS)">1. PAGA (PIX - R$ 10 POR PERGUNTA PARA SEGUIDORES, SOMENTE NA LIVE)</option>
-          <option value="PRESENTE DA META TIKTOK (1 PRESENTE NO VALOR DE 399 MOEDAS, POR PERGUNTA)">2. PRESENTE DO TIKTOK (1 PRESENTE NO VALOR DE 399 MOEDAS, POR PERGUNTA)</option>
-          <option value="GRATUITA (LIMITADO A 1 PERGUNTA POR PESSOA, POR LIVE)">3. GRATUITA (SORTEIO - LIMITADO A 1 PERGUNTA POR PESSOA, POR LIVE)</option>
-        </select>
-      </div>
-
-      <div class="field hidden" id="comprovanteField">
-        <label for="comprovante">Comprovante do Pix (PDF ou imagem, até 10 MB)</label>
-        <input type="file" id="comprovante" accept="image/*,application/pdf" />
-      </div>
-
-      <div class="field">
-        <label for="pergunta">Sua pergunta (clara, objetiva e direta) *</label>
-        <textarea id="pergunta" name="pergunta" required placeholder="Ex.: Ele quer compromisso sério? Ou escolha um tema: amor, trabalho, finanças."></textarea>
-      </div>
-
-      <div class="field">
-        <label for="contexto">Contexto <span class="hint">(opcional — ex.: brigamos, nome/nascimento da outra pessoa, parentesco)</span></label>
-        <textarea id="contexto" name="contexto" placeholder="Opcional, mas ajuda na leitura."></textarea>
-      </div>
-
-      <div class="field">
-        <label class="check-row">
+        <label class="check-card" for="aceite">
           <input type="checkbox" id="aceite" required />
-          <span>Ao enviar sua pergunta, você confirma que leu as informações e está de acordo com as regras. *</span>
+          <span>Ao enviar sua pergunta, você confirma que leu as informações e está de acordo com as regras da live. <strong style="color: var(--gold);">*</strong></span>
         </label>
-      </div>
 
-      <button type="submit" class="btn-primary" id="submitBtn">Enviar para a Live</button>
-      <div class="status" id="statusBox"></div>
-    </form>
+        <button type="submit" class="btn-primary" id="submitBtn">Enviar para a Live</button>
+        <div class="status" id="statusBox"></div>
+      </form>
 
-    <div class="footer-actions">
-      <a class="btn-store" href="https://loja.infinitepay.io/katiakweb" target="_blank" rel="noopener noreferrer">
+      <a class="btn-link btn-store" href="https://loja.infinitepay.io/katiakweb" target="_blank" rel="noopener noreferrer">
         Atendimento Privado e Personalizado
       </a>
-    </div>
-  </div>
+
+      <p class="foot-note">Seus dados fixos ficam salvos neste navegador para facilitar suas próximas participações.</p>
+    </section>
+  </main>
 
   <script>
     const APPS_SCRIPT_URL = "COLE_AQUI_A_URL_DO_SEU_WEB_APP";
@@ -194,7 +612,7 @@
       pergunta: document.getElementById("pergunta"),
       contexto: document.getElementById("contexto"),
       aceite: document.getElementById("aceite"),
-      profileFields: document.getElementById("profileFields"),
+      profileSection: document.getElementById("profileSection"),
       returningBanner: document.getElementById("returningBanner"),
       returningText: document.getElementById("returningText"),
       editProfileBtn: document.getElementById("editProfileBtn"),
@@ -223,14 +641,14 @@
         els.whatsapp.value = p.whatsapp || "";
         els.nascimento.value = p.nascimento || "";
 
-        els.profileFields.classList.add("hidden");
+        els.profileSection.classList.add("hidden");
         els.returningBanner.style.display = "flex";
-        els.returningText.textContent = `Olá, ${p.tiktok || p.nome}! Seus dados fixos estão salvos.`;
+        els.returningText.innerHTML = `Olá, <strong>${p.tiktok || p.nome}</strong>! Seus dados fixos já estão preenchidos.`;
       } catch (_) {}
     }
 
     els.editProfileBtn.addEventListener("click", () => {
-      els.profileFields.classList.remove("hidden");
+      els.profileSection.classList.remove("hidden");
       els.returningBanner.style.display = "none";
     });
 
@@ -241,9 +659,14 @@
 
     els.copyPixBtn.addEventListener("click", async () => {
       const key = document.getElementById("pixKey").textContent.trim();
-      await navigator.clipboard.writeText(key);
-      els.copyPixBtn.textContent = "Copiado!";
-      setTimeout(() => (els.copyPixBtn.textContent = "Copiar Pix"), 1800);
+      try {
+        await navigator.clipboard.writeText(key);
+        els.copyPixBtn.textContent = "Pix copiado!";
+        setTimeout(() => (els.copyPixBtn.textContent = "Copiar Pix"), 1800);
+      } catch (_) {
+        els.copyPixBtn.textContent = "Copie manualmente";
+        setTimeout(() => (els.copyPixBtn.textContent = "Copiar Pix"), 1800);
+      }
     });
 
     function fileToBase64(file) {
@@ -317,8 +740,8 @@
         els.aceite.checked = false;
 
         loadProfile();
-        showStatus("ok", "Pergunta enviada com sucesso!");
-      } catch (err) {
+        showStatus("ok", "Pergunta enviada com sucesso! Seus dados fixos ficaram salvos para a próxima live.");
+      } catch (_) {
         showStatus("err", "Falha ao enviar. Tente novamente em instantes.");
       } finally {
         els.submitBtn.disabled = false;
